@@ -294,7 +294,8 @@ html[data-theme="branco"] .hash{color:#9a6b00}
   font-family:var(--font-display);font-size:20px;line-height:1;padding:0 8px;
 }
 .sb-left,.sb-right{display:flex;align-items:center;gap:6px;min-width:0}
-.sb-left{overflow-x:auto;scrollbar-width:none}
+.sb-left{overflow-x:auto;scrollbar-width:none;flex:1}
+.sb-right{flex:none}
 #tasks{display:flex;align-items:center}
 .sb-left::-webkit-scrollbar{display:none}
 .sb-session{background:var(--pri);color:var(--pri-ink);padding:4px 8px 3px;text-shadow:none;white-space:nowrap}
@@ -307,18 +308,37 @@ html[data-theme="branco"] .hash{color:#9a6b00}
 
 /* ============================== MASCOTE ============================== */
 .mascot{
-  position:absolute;right:22px;bottom:16px;z-index:4;
-  width:64px;height:56px;background:none;border:0;padding:0;cursor:pointer;color:var(--pri);
+  position:absolute;right:22px;bottom:16px;z-index:9000; /* sempre na frente das janelas */
+  width:66px;height:60px;background:none;border:0;padding:0;cursor:pointer;color:var(--fg);
   animation:bob 2.6s ease-in-out infinite;
 }
-.mascot svg{width:100%;height:100%;filter:drop-shadow(0 0 5px var(--glow))}
+.mascot svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px var(--glow)) drop-shadow(3px 3px 0 var(--drop))}
 .mascot .s{fill:var(--win)}
-.mascot .E{animation:eyes 4.2s steps(1) infinite}
+.mascot .p{fill:var(--pri)}
 .mascot:hover{animation-play-state:paused}
+/* camadas do rosto: olhos, piscada, olhos felizes, sorriso, boca aberta */
+.mascot .b-blink,.mascot .b-happy,.mascot .b-open{opacity:0}
+.mascot .b-eyes{animation:eyesOpen 5s steps(1) infinite}
+.mascot .b-blink{animation:eyesShut 5s steps(1) infinite}
+.mascot .b-look{transition:transform .15s steps(2)}
+.mascot.look-l .b-look{transform:translateX(-1px)}
+.mascot.look-r .b-look{transform:translateX(1px)}
+.mascot:hover .b-look,.mascot:focus-visible .b-look{visibility:hidden}
+.mascot:hover .b-happy,.mascot:focus-visible .b-happy{opacity:1}
+.mascot.talking .b-smile{animation:mouthA .3s steps(1) infinite}
+.mascot.talking .b-open{animation:mouthB .3s steps(1) infinite}
+.mascot.yawn .b-smile{opacity:0}
+.mascot.yawn .b-open{opacity:1}
+.mascot.hop svg{animation:hop .45s steps(5)}
 @keyframes bob{50%{transform:translateY(-6px)}}
-@keyframes eyes{0%,92%{opacity:1}93%,97%{opacity:0}}
+/* pisca uma vez e, no fim do ciclo, pisca duas seguidas */
+@keyframes eyesOpen{0%{opacity:1}55%{opacity:0}58%{opacity:1}90%{opacity:0}92%{opacity:1}94%{opacity:0}96%{opacity:1}}
+@keyframes eyesShut{0%{opacity:0}55%{opacity:1}58%{opacity:0}90%{opacity:1}92%{opacity:0}94%{opacity:1}96%{opacity:0}}
+@keyframes mouthA{0%{opacity:1}50%{opacity:0}}
+@keyframes mouthB{0%{opacity:0}50%{opacity:1}}
+@keyframes hop{40%{transform:translateY(-12px)}70%{transform:translateY(-3px)}}
 .bubble{
-  position:absolute;right:24px;bottom:84px;z-index:4;max-width:min(270px, calc(100vw - 48px));
+  position:absolute;right:24px;bottom:84px;z-index:9001;max-width:min(270px, calc(100vw - 48px));
   background:var(--win);border:2px solid var(--pri);border-radius:6px;padding:10px 12px;
   font-family:var(--font-display);font-size:21px;line-height:1.1;color:var(--fg);
   box-shadow:5px 5px 0 var(--drop);
@@ -363,13 +383,10 @@ body.no-crt{text-shadow:none}
   body{font-size:14px}
   .toolbar{top:8px;left:8px}
   .tool{width:36px;height:36px}
-  #win-home{left:10px !important;top:56px !important;width:calc(100vw - 20px) !important}
-  #win-home .win-bar{cursor:default}
-  .win:not(#win-home){
-    left:0 !important;right:0;top:auto !important;bottom:0;width:100% !important;max-height:calc(100% - 46px);
-    border-radius:10px 10px 0 0;border-bottom:0;box-shadow:0 -6px 0 var(--drop);
-  }
-  .win:not(#win-home) .win-bar{cursor:default;border-radius:7px 7px 0 0}
+  /* janelas flutuantes e arrastáveis, como no desktop, só que mais estreitas */
+  .win{width:min(var(--w,680px), calc(100vw - 22px));box-shadow:5px 5px 0 var(--drop), 0 0 24px var(--halo)}
+  #win-home{max-height:calc(100% - 68px)}
+  .win-bar{font-size:22px;min-height:38px}
   .win-body{padding:20px 18px 26px}
   #win-home .win-body{padding:26px 10px 22px}
   .icons{gap:4px 0}
@@ -378,7 +395,7 @@ body.no-crt{text-shadow:none}
   .icon span{font-size:17px;padding:2px 2px 1px}
   .about-head{flex-direction:column;align-items:flex-start;gap:14px}
   .avatar{width:88px;height:88px;font-size:44px}
-  .mascot{width:48px;height:42px;right:12px;bottom:12px}
+  .mascot{width:52px;height:48px;right:12px;bottom:12px}
   .bubble{right:12px;bottom:64px}
   .hide-m{display:none}
   .sb-right a{display:none}
@@ -388,10 +405,6 @@ body.no-crt{text-shadow:none}
   .hello{font-size:52px} .icons{margin-top:14px} #win-home .win-body{padding:20px}
 }
 
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition:none !important}
-  .crt-roll,.scene .scan{display:none}
-}
 </style>
 </head>
 <body>
@@ -419,7 +432,7 @@ body.no-crt{text-shadow:none}
 
   <footer class="statusbar">
     <div class="sb-left">
-      <span class="sb-session">[otto]</span>
+      <span class="sb-session">[ottock]</span>
       <nav id="tasks" aria-label="Janelas abertas"></nav>
     </div>
     <div class="sb-right">
@@ -443,6 +456,7 @@ body.no-crt{text-shadow:none}
 const CV = {
   nome: 'Otto Camargo Kuchkarian',
   apelido: 'otto',
+  login: 'ottock', // usuário do terminal, do finger e da barra de status
   iniciais: 'OCK',
   cargo: 'Software Engineer',
   empresa: 'J.P. Morgan Chase & Co.',
@@ -559,7 +573,7 @@ const strip = s => s.replace(/\*\*/g, '');
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const hash7 = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0').slice(0, 7); };
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = false; // animações sempre ligadas, mesmo com "efeitos de animação" desligados no sistema
 const isMobile = () => matchMedia('(max-width: 760px)').matches;
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
@@ -572,11 +586,15 @@ const session = {
 const linkLabel = u => u.replace(/^https?:\/\/(www\.)?/, '');
 
 /* ---------------- pixel art ---------------- */
-const PIX_CLASS = { o: 'p', x: 'd', s: 's', E: 'p E', e: 'p' };
+const PIX_CLASS = { o: 'p', x: 'd', s: 's' };
 function pix(rows) {
   const h = rows.length, w = Math.max(...rows.map(r => r.length));
+  return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${pixRects(rows)}</svg>`;
+}
+function pixRects(rows, oy = 0) {
   let out = '';
-  rows.forEach((r, y) => {
+  rows.forEach((r, ry) => {
+    const y = ry + oy;
     let x = 0;
     while (x < r.length) {
       const c = r[x];
@@ -588,7 +606,44 @@ function pix(rows) {
       x = x2;
     }
   });
-  return `<svg viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${out}</svg>`;
+  return out;
+}
+
+/* mascote "bit": cabeça quadrada com corpo, montada em camadas para animar o rosto */
+const BIT = {
+  base: [
+    '...#################...',
+    '..#sssssssssssssssss#..',
+    '.#sssssssssssssssssss#.',
+    '.#sssssssssssssssssss#.',
+    '.#sssssssssssssssssss#.',
+    '.#sssssssssssssssssss#.',
+    '.#sssssssssssssssssss#.',
+    '.#sssssssss#sssssssss#.',
+    '.#sssssssssssssssssss#.',
+    '.#sssssssssssssssssss#.',
+    '.#sssssssssssssssssss#.',
+    '.#sssssssssssssssssss#.',
+    '..#sssssssssssssssss#..',
+    '...#################...',
+    '......#sssssssss#......',
+    '......#sssssssss#......',
+    '......#sssssssss#......',
+    '......#sssssssss#......',
+    '......#sssssssss#......',
+    '......#sssssssss#......',
+    '.......#########.......'],
+  eyes:  { y: 3, rows: ['........#.....#........', '........#.....#........', '........#.....#........'] },
+  blink: { y: 5, rows: ['.......###...###.......'] },
+  happy: { y: 4, rows: ['........#.....#........', '.......#.#...#.#.......'] },
+  smile: { y: 8, rows: ['........#.....#........', '.........#####.........'] },
+  open:  { y: 9, rows: ['.........#####.........', '.........#ooo#.........', '..........###..........'] }
+};
+function bitSvg() {
+  const g = (cls, l) => `<g class="${cls}">${pixRects(l.rows, l.y)}</g>`;
+  return `<svg viewBox="0 0 23 21" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${pixRects(BIT.base)}
+    <g class="b-look">${g('b-eyes', BIT.eyes)}${g('b-blink', BIT.blink)}</g>${g('b-happy', BIT.happy)}
+    ${g('b-smile', BIT.smile)}${g('b-open', BIT.open)}</svg>`;
 }
 
 const ICONS = {
@@ -643,26 +698,41 @@ const ICONS = {
     '#..#.#...#..', '####.#..#.#.', '...###.#...#', '....##......', '.....#......', '............'],
   crt: [
     '############', '#..........#', '#.########.#', '#..........#', '#.########.#', '#..........#',
-    '#.########.#', '#..........#', '############', '....####....', '..########..', '............'],
-  bit: [
-    '....................', '.##################.', '.#................#.', '.#.##############.#.',
-    '.#.#ssssssssssss#.#.', '.#.#ssEEssssEEss#.#.', '.#.#sseesssseess#.#.', '.#.#ssssssssssss#.#.',
-    '.#.#ssssossossss#.#.', '.#.#sssssoosssss#.#.', '.#.##############.#.', '.#................#.',
-    '.#..........o.##..#.', '.##################.', '.......######.......', '.....##########.....']
+    '#.########.#', '#..........#', '############', '....####....', '..########..', '............']
 };
 
 /* ---------------- sons: cliques de computador antigo (Web Audio, nada de arquivos) ---------------- */
+// 0,1s de silêncio em WAV: tocado num <audio> no iPhone antigo para o som sair mesmo com a chave de silencioso ligada
+const SILENT_WAV = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const SFX = {
-  ctx: null, buf: null,
+  ctx: null, buf: null, silent: null, sessionOk: false,
   on: store.get('ock-sound', 'on') === 'on',
   init() {
     this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (this.ctx.state !== 'running') { const r = this.ctx.resume(); if (r && r.catch) r.catch(() => {}); }
     if (!this.buf) {
       const n = Math.floor(this.ctx.sampleRate * .25), b = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = b.getChannelData(0);
       for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
       this.buf = b;
     }
+  },
+  // chamado em todo toque/tecla: no celular o áudio só pode ser liberado dentro de um gesto do usuário
+  unlock() {
+    if (!this.on || (this.ctx && this.ctx.state === 'running' && this.sessionOk)) return;
+    try {
+      this.init();
+      const s = this.ctx.createBufferSource();
+      s.buffer = this.ctx.createBuffer(1, 1, 22050); s.connect(this.ctx.destination); s.start(0);
+      if (navigator.audioSession) { navigator.audioSession.type = 'playback'; this.sessionOk = true; } // iOS 17+: ignora a chave de silencioso
+      else if (IS_IOS) {
+        if (!this.silent) {
+          const a = this.silent = document.createElement('audio');
+          a.setAttribute('x-webkit-airplay', 'deny'); a.setAttribute('playsinline', ''); a.preload = 'auto'; a.loop = true; a.src = SILENT_WAV;
+        }
+        const pl = this.silent.play(); if (pl && pl.then) pl.then(() => { this.sessionOk = true; }).catch(() => {});
+      } else this.sessionOk = true;
+    } catch (e) {}
   },
   // um "tique": estalo de ruído filtrado + baque grave opcional (o corpo da tecla/chave)
   tick({ f = 2500, q = 1.5, dur = .022, vol = .2, thump = 0, at = 0 } = {}) {
@@ -825,9 +895,9 @@ function renderFormacao() {
 }
 
 function renderContato() {
-  return `${cmd('finger ' + CV.apelido)}
+  return `${cmd('finger ' + CV.login)}
   <dl class="finger">
-    <dt>Login:</dt><dd>${esc(CV.apelido)}</dd>
+    <dt>Login:</dt><dd>${esc(CV.login)}</dd>
     <dt>Nome:</dt><dd>${esc(CV.nome)}</dd>
     <dt>E-mail:</dt><dd><a href="mailto:${esc(CV.email)}">${esc(CV.email)}</a></dd>
     <dt>LinkedIn:</dt><dd><a href="${esc(CV.linkedin)}" target="_blank" rel="noopener">${esc(linkLabel(CV.linkedin))}</a></dd>
@@ -842,7 +912,7 @@ function renderContato() {
 
 function renderTerminal() {
   return `<div class="term-out" id="term-out" aria-live="polite"></div>
-  <div class="term-line" id="term-line"><span class="ps1">${esc(CV.apelido)}@portfolio:<span class="path">~</span>$</span> <span id="ti-a"></span><span id="ti-c" class="term-cursor blink"> </span><span id="ti-b"></span><input id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Digite um comando do terminal"></div>`;
+  <div class="term-line" id="term-line"><span class="ps1">${esc(CV.login)}@portfolio:<span class="path">~</span>$</span> <span id="ti-a"></span><span id="ti-c" class="term-cursor blink"> </span><span id="ti-b"></span><input id="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Digite um comando do terminal"></div>`;
 }
 
 function renderHome() {
@@ -855,7 +925,7 @@ function renderHome() {
       ${Object.entries(WINDOWS).map(([id, w]) => icon(id, w.label)).join('')}
       <button class="icon" type="button" data-cv>${pix(ICONS.cv)}<span>cv.pdf</span></button>
     </nav>
-    <p class="home-tip dim">dica: <span class="hide-m">arraste as janelas pela barra · </span>abra o <button class="linkish" type="button" data-open="terminal">terminal</button> e digite <kbd>help</kbd></p>
+    <p class="home-tip dim">dica: arraste as janelas pela barra · abra o <button class="linkish" type="button" data-open="terminal">terminal</button> e digite <kbd>help</kbd></p>
   </div>`;
 }
 
@@ -912,8 +982,17 @@ function focusWin(win) {
 }
 
 function placeWin(win) {
-  if (isMobile()) { win.style.left = win.style.top = ''; win.dataset.placed = ''; return; }
   const dw = desktop.clientWidth, dh = desktop.clientHeight;
+  if (isMobile()) {
+    // celular: janelas em cascata logo abaixo da barra de ferramentas, sem passar da barra de status
+    const off = (openCount++ % 5) * 16, y = 52 + off;
+    win.style.maxHeight = Math.max(220, dh - y - 10) + 'px';
+    win.style.left = Math.max(6, (dw - win.offsetWidth) / 2 + (off ? 6 : 0)) + 'px';
+    win.style.top = y + 'px';
+    win.dataset.placed = '1';
+    return;
+  }
+  win.style.maxHeight = '';
   const w = win.offsetWidth, h = win.offsetHeight;
   const off = (openCount++ % 6) * 30;
   const x = clamp((dw - w) / 2 + off - 60, 10, Math.max(10, dw - w - 10));
@@ -960,7 +1039,7 @@ function pulse(win) {
 function enableDrag(win) {
   const bar = $('.win-bar', win);
   bar.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || isMobile() || e.target.closest('.win-close')) return;
+    if (e.button !== 0 || e.target.closest('.win-close')) return;
     focusWin(win);
     const r = win.getBoundingClientRect(), d = desktop.getBoundingClientRect();
     const ox = e.clientX - r.left, oy = e.clientY - r.top;
@@ -996,7 +1075,7 @@ function renderTasks() {
 
 function centerHome() {
   const home = $('#win-home');
-  if (home.dataset.moved && !isMobile()) return;
+  if (home.dataset.moved) return;
   const dw = desktop.clientWidth, dh = desktop.clientHeight;
   home.style.left = Math.max(10, (dw - home.offsetWidth) / 2) + 'px';
   home.style.top = clamp((dh - home.offsetHeight) / 2 - 10, 58, Math.max(58, dh * 0.2)) + 'px';
@@ -1005,7 +1084,7 @@ function centerHome() {
 function keepInView() {
   const d = desktop.getBoundingClientRect();
   $$('.win:not([hidden])').forEach(w => {
-    if (w.id === 'win-home' || isMobile()) return;
+    if (w.id === 'win-home') return;
     const l = parseFloat(w.style.left) || 0, t = parseFloat(w.style.top) || 0;
     w.style.left = clamp(l, 80 - w.offsetWidth, d.width - 80) + 'px';
     w.style.top = clamp(t, 0, d.height - 40) + 'px';
@@ -1032,7 +1111,7 @@ function syncInput() {
   tB.textContent = v.slice(p + 1);
   termScroll();
 }
-const ps1 = () => `<span class="ps1">${esc(CV.apelido)}@portfolio:<span class="path">~</span>$</span> `;
+const ps1 = () => `<span class="ps1">${esc(CV.login)}@portfolio:<span class="path">~</span>$</span> `;
 
 const FILES = {
   'sobre.txt': 'sobre', 'experiencia.log': 'experiencia', 'pesquisa.md': 'pesquisa',
@@ -1081,7 +1160,7 @@ function neofetch() {
   const langs = CV.skills[0].itens.slice(0, 3).join(' · ').toLowerCase();
   const editores = ((CV.skills.find(s => s.cat.toLowerCase() === 'editores') || {}).itens || []).join(' · ').toLowerCase();
   const rows = [
-    ['os', 'OttoOS 2026 (retro edition)'],
+    ['os', 'OCK 2026 (retro edition)'],
     ['host', CV.empresa],
     ['cargo', CV.cargo],
     ['kernel', 'Eng. da Computação @ Mauá'],
@@ -1091,7 +1170,7 @@ function neofetch() {
     ['idiomas', CV.idiomas.map(l => l.lingua.slice(0, 2)).join(' · ')],
     ['tema', document.documentElement.dataset.theme]
   ];
-  return `<div class="neo"><pre aria-hidden="true">${logo}</pre><div><b>${esc(CV.apelido)}</b>@<b>portfolio</b>\n<span class="dim">-----------------</span>\n${rows.map(([k, v]) => `<span class="k">${k}</span>: ${esc(v)}`).join('\n')}\n<span class="swatches">${['--pri', '--fg', '--dim', '--line-strong', '--win-2', '#ff6b6b', '#6cb6ff', '#d9c24a'].map(c => `<i style="background:${c.startsWith('--') ? `var(${c})` : c}"></i>`).join('')}</span></div></div>`;
+  return `<div class="neo"><pre aria-hidden="true">${logo}</pre><div><b>${esc(CV.login)}</b>@<b>portfolio</b>\n<span class="dim">-----------------</span>\n${rows.map(([k, v]) => `<span class="k">${k}</span>: ${esc(v)}`).join('\n')}\n<span class="swatches">${['--pri', '--fg', '--dim', '--line-strong', '--win-2', '#ff6b6b', '#6cb6ff', '#d9c24a'].map(c => `<i style="background:${c.startsWith('--') ? `var(${c})` : c}"></i>`).join('')}</span></div></div>`;
 }
 
 const COMMANDS = {
@@ -1146,7 +1225,7 @@ const COMMANDS = {
   history: () => print(tHist.map((h, i) => `${String(i + 1).padStart(4, ' ')}  ${esc(h)}`).join('\n') || '<span class="dim">(vazio)</span>'),
   date: () => print(new Date().toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'medium' })),
   echo: a => print(esc(a.join(' '))),
-  pwd: () => print('/home/' + esc(CV.apelido)),
+  pwd: () => print('/home/' + esc(CV.login)),
   exit: () => closeWin('terminal'),
   email: () => { location.href = 'mailto:' + CV.email; print('<span class="dim">abrindo seu cliente de e-mail…</span>'); },
   github: () => { window.open(CV.github, '_blank', 'noopener'); print('<span class="dim">abrindo github…</span>'); },
@@ -1205,6 +1284,7 @@ function initTerminal() {
   const body = $('#win-terminal .win-body');
   body.addEventListener('mouseup', () => { if (!String(getSelection())) termFocus(); });
   ['input', 'keyup', 'click', 'select'].forEach(ev => tIn.addEventListener(ev, syncInput));
+  tIn.addEventListener('input', () => SFX.key());
   tIn.addEventListener('focus', () => tC.classList.add('blink'));
   tIn.addEventListener('blur', () => tC.classList.remove('blink'));
   tIn.addEventListener('keydown', e => {
@@ -1214,10 +1294,9 @@ function initTerminal() {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (tHi < tHist.length - 1) { tIn.value = tHist[++tHi]; } else { tHi = tHist.length; tIn.value = ''; } syncInput(); return; }
     if (e.ctrlKey && e.key.toLowerCase() === 'l') { e.preventDefault(); tOut.innerHTML = ''; return; }
     if (e.ctrlKey && e.key.toLowerCase() === 'c') { if (String(getSelection())) return; e.preventDefault(); print(ps1() + esc(tIn.value) + '^C', 'echo'); tIn.value = ''; syncInput(); return; }
-    if (e.key.length === 1 || e.key === 'Backspace') SFX.key();
   });
   const when = new Date().toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-  print(`<span class="pri">OttoOS 2.0.26 LTS</span> (tty1)\n<span class="dim">último login: ${esc(when)} de 127.0.0.1</span>\n\ndigite <span class="pri">help</span> para ver os comandos disponíveis.\n`);
+  print(`<span class="pri">OCK 2.0.26 LTS</span> (tty1)\n<span class="dim">último login: ${esc(when)} de 127.0.0.1</span>\n\ndigite <span class="pri">help</span> para ver os comandos disponíveis.\n`);
   syncInput();
 }
 
@@ -1266,13 +1345,37 @@ const TIPS = [
   'sudo? pode tentar… ;)',
   'feito com HTML, CSS e JS puro. sem frameworks.'
 ];
-let tipI = 0, tipTimer;
+let tipI = 0, tipTimer, talkTimer, moodTimer;
+// estado temporário do rosto: 'talking' (mexe a boca), 'yawn' (boca aberta), 'look-l'/'look-r' (olha pro lado), 'hop' (pulinho)
+function mood(cls, ms) {
+  const m = $('#mascot');
+  m.classList.add(cls);
+  setTimeout(() => m.classList.remove(cls), ms);
+}
 function say(text) {
-  const b = $('#bubble');
+  const b = $('#bubble'), m = $('#mascot');
   b.innerHTML = `<span class="who">bit:</span> ${esc(text)}`;
   b.hidden = false;
   clearTimeout(tipTimer);
   tipTimer = setTimeout(() => { b.hidden = true; }, 6000);
+  m.classList.remove('yawn', 'look-l', 'look-r');
+  m.classList.add('talking');
+  clearTimeout(talkTimer);
+  talkTimer = setTimeout(() => m.classList.remove('talking'), clamp(text.length * 45, 900, 3200));
+}
+// de vez em quando o bit olha pros lados ou boceja
+function idleMascot() {
+  clearTimeout(moodTimer);
+  moodTimer = setTimeout(() => {
+    const m = $('#mascot');
+    if (!document.hidden && !m.classList.contains('talking') && !m.matches(':hover')) {
+      const r = Math.random();
+      if (r < .4) { mood('look-l', 900); setTimeout(() => mood('look-r', 900), 1000); }
+      else if (r < .6) mood('yawn', 1100);
+      else if (r < .75) mood('hop', 450);
+    }
+    idleMascot();
+  }, 5000 + Math.random() * 6000);
 }
 
 /* ---------------- relógio ---------------- */
@@ -1302,7 +1405,7 @@ async function boot() {
   mem.textContent = '65536'; w(' <span class="ok">OK</span>\n\nDetectando dispositivos...\n');
   for (const d of devs) { await sleep(110); w(`  ${(d + ' ').padEnd(28, '.')} <span class="ok">[ OK ]</span>\n`); }
   await sleep(180);
-  w(`\nMontando /home/${esc(CV.apelido)} ${'.'.repeat(14)} <span class="ok">[ OK ]</span>\nCarregando portfolio.sys\n[<span id="pb"></span>] <span id="pp">0</span>%\n`);
+  w(`\nMontando /home/${esc(CV.login)} ${'.'.repeat(14)} <span class="ok">[ OK ]</span>\nCarregando portfolio.sys\n[<span id="pb"></span>] <span id="pp">0</span>%\n`);
   const pb = $('#pb'), pp = $('#pp');
   for (let k = 0; k <= 30; k++) { pb.textContent = '█'.repeat(k) + '░'.repeat(30 - k); pp.textContent = Math.round(k / 30 * 100); await sleep(26); }
   w('\nBem-vindo, visitante.');
@@ -1319,13 +1422,19 @@ async function boot() {
 
 /* ---------------- init ---------------- */
 function init() {
+  // libera o áudio no primeiro toque/tecla (exigência dos navegadores de celular)
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => SFX.unlock(), true));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && SFX.silent) { SFX.silent.pause(); SFX.sessionOk = false; }
+  });
   // preferências salvas
   setTheme(THEMES.includes(store.get('ock-theme', THEMES[0])) ? store.get('ock-theme', THEMES[0]) : THEMES[0]);
   setSound(SFX.on);
   setCrt(store.get('ock-crt', 'on') === 'on');
   $('#btn-theme').innerHTML = pix(ICONS.theme);
   $('#btn-crt').innerHTML = pix(ICONS.crt);
-  $('#mascot').innerHTML = pix(ICONS.bit);
+  $('#mascot').innerHTML = bitSvg();
+  idleMascot();
 
   // links da status bar
   $('#sb-gh').href = CV.github; $('#sb-in').href = CV.linkedin; $('#sb-mail').href = 'mailto:' + CV.email;
@@ -1353,7 +1462,7 @@ function init() {
   });
   $('#btn-sound').addEventListener('click', () => { setSound(!SFX.on); SFX.click(); });
   $('#btn-crt').addEventListener('click', () => { setCrt(document.body.classList.contains('no-crt')); SFX.click(); });
-  $('#mascot').addEventListener('click', () => { SFX.click(); say(TIPS[tipI++ % TIPS.length]); });
+  $('#mascot').addEventListener('click', () => { SFX.click(); mood('hop', 450); say(TIPS[tipI++ % TIPS.length]); });
   $('#copy-email').addEventListener('click', async e => {
     const b = e.currentTarget;
     try { await navigator.clipboard.writeText(CV.email); b.textContent = '[ copiado! ]'; }
