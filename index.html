@@ -86,10 +86,11 @@ kbd{font-family:var(--font-display);font-size:1.15em;border:1px solid var(--line
 .toolbar{position:absolute;top:14px;left:14px;display:flex;gap:6px;z-index:5}
 .tool{
   width:40px;height:40px;display:grid;place-items:center;cursor:pointer;
+  padding:0;flex:none;
   background:transparent;border:2px solid transparent;color:var(--pri);border-radius:4px;
-  transition:transform .15s;
+  transition:transform .15s;-webkit-tap-highlight-color:transparent;
 }
-.tool:hover{border-color:var(--line-strong);transform:scale(1.08)}
+@media (hover:hover){ .tool:hover{border-color:var(--line-strong);transform:scale(1.08)} }
 .tool:active{transform:scale(.9)}
 .tool svg{width:24px;height:24px;filter:drop-shadow(0 0 3px var(--glow))}
 .tool[aria-pressed="false"]{color:var(--dim)}
@@ -344,6 +345,18 @@ html[data-theme="branco"] .hash{color:#9a6b00}
   box-shadow:5px 5px 0 var(--drop);
 }
 .bubble[hidden]{display:none}
+.bubble{transform-origin:calc(100% - 33px) calc(100% + 9px)}
+.bubble.in{animation:bubbleIn .32s steps(6,end)}
+.bubble.out{animation:bubbleOut .2s steps(4,end) forwards;pointer-events:none}
+@keyframes bubbleIn{
+  0%{opacity:0;transform:translateY(10px) scale(.2)}
+  60%{opacity:1;transform:translateY(-3px) scale(1.06)}
+  100%{opacity:1;transform:none}
+}
+@keyframes bubbleOut{
+  0%{opacity:1;transform:none}
+  100%{opacity:0;transform:translateY(8px) scale(.3)}
+}
 .bubble::after{content:"";position:absolute;right:26px;bottom:-9px;width:14px;height:14px;background:var(--win);border-right:2px solid var(--pri);border-bottom:2px solid var(--pri);transform:rotate(45deg)}
 .bubble .who{color:var(--pri)}
 
@@ -398,8 +411,13 @@ body.no-crt{text-shadow:none}
   .mascot{width:52px;height:48px;right:12px;bottom:12px}
   .bubble{right:12px;bottom:64px}
   .hide-m{display:none}
-  .sb-right a{display:none}
-  .sb-right a.keep{display:inline}
+  .statusbar{font-size:18px;padding:0 6px}
+  .task{font-size:18px}
+  .sb-right{gap:2px}
+  .sb-right a{padding:4px 4px 3px}
+}
+@media (max-width: 380px){
+  .sb-clock{display:none}
 }
 @media (max-height: 560px) and (min-width: 761px){
   .hello{font-size:52px} .icons{margin-top:14px} #win-home .win-body{padding:20px}
@@ -438,7 +456,7 @@ body.no-crt{text-shadow:none}
     <div class="sb-right">
       <a id="sb-gh" target="_blank" rel="noopener">github</a>
       <a id="sb-in" target="_blank" rel="noopener">linkedin</a>
-      <a id="sb-mail" class="keep">email</a>
+      <a id="sb-mail">email</a>
       <span class="sb-clock" id="clock">--:--</span>
     </div>
   </footer>
@@ -1356,12 +1374,24 @@ function say(text) {
   const b = $('#bubble'), m = $('#mascot');
   b.innerHTML = `<span class="who">bit:</span> ${esc(text)}`;
   b.hidden = false;
+  b.classList.remove('in', 'out');
+  void b.offsetWidth; // reinicia a animação se o balão já estava aberto
+  b.classList.add('in');
   clearTimeout(tipTimer);
-  tipTimer = setTimeout(() => { b.hidden = true; }, 6000);
+  tipTimer = setTimeout(hideBubble, 6000);
   m.classList.remove('yawn', 'look-l', 'look-r');
   m.classList.add('talking');
   clearTimeout(talkTimer);
   talkTimer = setTimeout(() => m.classList.remove('talking'), clamp(text.length * 45, 900, 3200));
+}
+function hideBubble() {
+  const b = $('#bubble');
+  if (b.hidden) return;
+  b.classList.remove('in');
+  b.classList.add('out');
+  b.addEventListener('animationend', () => {
+    if (b.classList.contains('out')) { b.classList.remove('out'); b.hidden = true; }
+  }, { once: true });
 }
 // de vez em quando o bit olha pros lados ou boceja
 function idleMascot() {
