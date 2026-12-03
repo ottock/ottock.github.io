@@ -374,6 +374,9 @@ svg .p{fill:var(--pri)} svg .d{fill:var(--dim)}
 #boot .ok{color:var(--fg)}
 #boot .skip{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(14px,3vw,32px);color:var(--dim);font-size:.85em;animation:blink 1.4s steps(1) infinite}
 #boot.off{animation:crtOff .45s ease-in forwards}
+/* enquanto o boot existir, o desktop fica escondido: assim ele não aparece por baixo
+   durante o crtOff e só surge com a animação power-on */
+#boot ~ #screen{visibility:hidden}
 @keyframes crtOff{
   0%{transform:scale(1,1);filter:brightness(1)}
   60%{transform:scale(1,.004);filter:brightness(5)}
@@ -485,13 +488,14 @@ const CV = {
 
   frases: [
     'software engineer @ J.P. Morgan Chase & Co.',
-    'python · java · pl/sql · oracle',
-    'docker · kubernetes · aws · linux',
+    'java · spring boot · python · pl/sql · oracle',
+    'aws · docker · kubernetes · jenkins',
+    'eng. da computação @ mauá · formado',
     'tcc: carro autônomo com gêmeo digital',
     'pesquisa em visão computacional'
   ],
 
-  perfil: 'Software Engineer no **J.P. Morgan Chase & Co.**, onde comecei como estagiário e fui efetivado em 2026. Desenvolvo, sustento e opero os sistemas que mantêm o banco em conformidade com obrigações regulatórias, fiscais e jurídicas no Brasil, do levantamento de requisitos à produção. Trabalho com Python, Java, Oracle, Docker e Kubernetes, e valorizo software confiável, bem testado e bem documentado.',
+  perfil: 'Software Engineer no **J.P. Morgan Chase & Co.** e formado em Engenharia da Computação pelo **Instituto Mauá de Tecnologia**. Desenvolvo, sustento e opero sistemas regulatórios críticos do banco no Brasil, do levantamento de requisitos à produção, com foco em segurança de aplicações e confiabilidade. Trabalho com Java, Spring Boot, Python, Oracle, AWS, Docker e Kubernetes, e valorizo software confiável, bem testado e bem documentado.',
 
   experiencia: [
     {
@@ -500,23 +504,32 @@ const CV = {
       periodo: '09/2026 – atual',
       refs: 'HEAD -> main, tag: efetivado',
       bullets: [
-        'Desenvolvimento, sustentação e operação dos sistemas de **Cadastro Positivo, CCS, FepWeb, DIMP e DeRe**, da análise de requisitos à operação, com Agile Scrum.',
-        'Documentação do time no **Confluence**: arquitetura, onboarding e guias de uso e configuração.'
+        'Projeto, desenvolvimento e manutenção de **aplicações corporativas**, tanto em sistemas novos quanto em melhorias de plataformas existentes, com **Java, Spring Boot, Python, Node.js, React e SQL**.',
+        'Sustentação e evolução de **sistemas regulatórios críticos** (**FEPWeb, Cadastro Positivo e CCS**), garantindo confiabilidade, performance e conformidade com os padrões do banco.',
+        'Manutenção do **FEPWeb**, aplicação crítica exposta à internet, com foco em correção de vulnerabilidades, melhorias de segurança e confiabilidade operacional.',
+        '**Remediação de segurança**: análise de scans de vulnerabilidade, atualização de dependências vulneráveis e aplicação de patches; participação na resposta a incidentes, como a mitigação do **Log4Shell**.',
+        'Gestão de **upgrades de software de terceiros**, atualizações de dependências e migrações de versão, mantendo compatibilidade, segurança e estabilidade.',
+        '**Suporte a produção**: troubleshooting de incidentes críticos e ações corretivas para minimizar o impacto operacional.',
+        'Deploy e operação com **AWS, Docker e Kubernetes**, CI/CD com **Jenkins e Bitbucket**, em ambientes Linux e Windows.',
+        'Desenvolvimento de soluções de banco de dados em **Oracle, SQL e PL/SQL**.',
+        'Colaboração com times de engenharia, infraestrutura, segurança e negócio, e documentação do time no **Confluence**.'
       ],
-      sistemas: ['Cadastro Positivo', 'CCS', 'FepWeb', 'DIMP', 'DeRe'],
-      stack: ['Python', 'Java', 'Oracle', 'Docker', 'Kubernetes']
+      sistemas: ['FEPWeb', 'Cadastro Positivo', 'CCS'],
+      stack: ['Java', 'Spring Boot', 'Python', 'Node.js', 'React', 'SQL', 'PL/SQL', 'Oracle', 'AWS', 'Docker', 'Kubernetes', 'Jenkins', 'Bitbucket']
     },
     {
       cargo: 'Software Developer Intern',
       empresa: 'J.P. Morgan Chase & Co. · CIB (Commercial & Investment Bank)',
-      periodo: '2025 – 2026',
+      periodo: '03/2025 – 08/2026',
       refs: 'estágio',
       bullets: [
-        'Desenvolvimento e sustentação de soluções regulatórias em **Python e PL/SQL**.',
-        'Migrei sistemas legados de **Java para Python** e reestruturei aplicações com **design patterns e arquitetura em camadas**.',
-        'Automação de processos, relatórios regulatórios, integração de dados e ferramentas internas para equipes globais.'
+        'Desenvolvi o **Party SGT** para o time de Tax Ops, automatizando a coleta de dados e a geração de planilhas para reporte regulatório.',
+        'Migrei jobs para a plataforma **Nessus**, reescrevendo-os em **Python e SQL** e documentando os processos para o time da plataforma.',
+        'Criei jobs regulatórios para **CCS** e **Easy Interfaces**, com **testes unitários** para garantir a confiabilidade dos dados.',
+        'Desenvolvi e apresentei ao time uma **ferramenta de autenticação automática** para sistemas internos.',
+        'Migrei sistemas legados de **Java para Python** com **design patterns e arquitetura em camadas**.'
       ],
-      stack: ['Python', 'Java', 'PL/SQL']
+      stack: ['Python', 'SQL', 'PL/SQL', 'Java']
     }
   ],
 
@@ -547,19 +560,22 @@ const CV = {
   ],
 
   skills: [
-    { cat: 'Linguagens',               itens: ['Python', 'Java', 'PL/SQL', 'JavaScript', 'TypeScript', 'C', 'R'] },
+    { cat: 'Linguagens',               itens: ['Java', 'Python', 'JavaScript', 'SQL', 'PL/SQL', 'TypeScript', 'C', 'R'] },
+    { cat: 'Frameworks-e-web',         itens: ['Spring Boot', 'React', 'PrimeReact', 'Node.js', 'HTML', 'CSS'] },
     { cat: 'Bancos-de-dados',          itens: ['Oracle Database', 'PostgreSQL', 'MySQL'] },
-    { cat: 'Cloud-e-infra',            itens: ['AWS', 'Docker', 'Kubernetes', 'Linux'] },
+    { cat: 'Cloud-e-infra',            itens: ['AWS', 'Docker', 'Kubernetes'] },
+    { cat: 'CI-CD-e-versionamento',    itens: ['Jenkins', 'Bitbucket', 'Git', 'GitHub'] },
+    { cat: 'Sistemas-operacionais',    itens: ['Linux', 'Windows'] },
+    { cat: 'Competencias',             itens: ['Software corporativo', 'Full-stack', 'Segurança de aplicações', 'Remediação de vulnerabilidades', 'Suporte a produção', 'Gestão de dependências', 'Resposta a incidentes', 'Sistemas regulatórios'] },
     { cat: 'Arquitetura',              itens: ['Design patterns', 'Arquitetura em camadas'] },
-    { cat: 'Web',                      itens: ['React', 'PrimeReact', 'Node.js', 'HTML', 'CSS'] },
     { cat: 'Dados-e-visao-computacional', itens: ['Pandas', 'OpenCV', 'Roboflow'] },
-    { cat: 'Ferramentas',              itens: ['Git', 'GitHub', 'Bitbucket', 'Confluence', 'ServiceNow'] },
+    { cat: 'Ferramentas',              itens: ['Confluence', 'ServiceNow', 'Jira'] },
     { cat: 'Editores',                 itens: ['VS Code', 'PyCharm', 'IntelliJ IDEA', 'Neovim', 'Notepad++'] },
     { cat: 'Metodologias',             itens: ['Agile Scrum', 'Levantamento de requisitos', 'Documentação técnica'] }
   ],
 
   formacao: [
-    { curso: 'Bacharelado em Engenharia da Computação', local: 'Instituto Mauá de Tecnologia · São Caetano do Sul, SP', periodo: '2022 – 2026', inicio: '2022-02-01', fim: '2026-12-15' },
+    { curso: 'Bacharelado em Engenharia da Computação', local: 'Instituto Mauá de Tecnologia · São Caetano do Sul, SP', periodo: '2022 – 2026 · concluído', inicio: '2022-02-01', fim: '2026-12-01' },
     { curso: 'Ensino Médio', local: 'Colégio Visconde de Porto Seguro · São Paulo, SP', periodo: 'concluído em 2022' }
   ],
 
