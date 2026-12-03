@@ -251,8 +251,6 @@ html[data-theme="branco"] .hash{color:#9a6b00}
 /* ---------- formação ---------- */
 .edu{margin:0 0 22px}
 .edu:last-of-type{margin-bottom:0}
-.progress{font-family:var(--font-display);font-size:22px;line-height:1;margin-top:10px;color:var(--pri);white-space:nowrap;overflow:hidden;text-shadow:0 0 6px var(--glow)}
-.progress .off{color:var(--line-strong);text-shadow:none}
 .ach{list-style:none;margin:0;padding:0}
 .ach li{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .ach li:last-child{border-bottom:0}
@@ -488,11 +486,11 @@ const CV = {
 
   frases: [
     'software engineer @ J.P. Morgan Chase & Co.',
-    'java · spring boot · python · pl/sql · oracle',
+    'python · pl/sql · java · spring boot · oracle',
     'aws · docker · kubernetes · jenkins',
-    'eng. da computação @ mauá · formado',
+    'eng. da computação @ mauá',
     'tcc: carro autônomo com gêmeo digital',
-    'pesquisa em visão computacional'
+    'ic: pesquisa em visão computacional'
   ],
 
   perfil: 'Software Engineer no **J.P. Morgan Chase & Co.** e formado em Engenharia da Computação pelo **Instituto Mauá de Tecnologia**. Desenvolvo, sustento e opero sistemas regulatórios críticos do banco no Brasil, do levantamento de requisitos à produção, com foco em segurança de aplicações e confiabilidade. Trabalho com Java, Spring Boot, Python, Oracle, AWS, Docker e Kubernetes, e valorizo software confiável, bem testado e bem documentado.',
@@ -502,7 +500,7 @@ const CV = {
       cargo: 'Software Engineer I',
       empresa: 'J.P. Morgan Chase & Co.',
       periodo: '09/2026 – atual',
-      refs: 'HEAD -> main, tag: efetivado',
+      refs: 'HEAD -> main, tag: v1.0.0',
       bullets: [
         'Desenvolvimento e manutenção de **aplicações corporativas** com **Java, Spring Boot, Python, Node.js, React e SQL**.',
         'Sustentação dos sistemas regulatórios **FEPWeb, Cadastro Positivo e CCS**, com foco em confiabilidade e conformidade.',
@@ -516,10 +514,10 @@ const CV = {
       cargo: 'Software Developer Intern',
       empresa: 'J.P. Morgan Chase & Co. · CIB (Commercial & Investment Bank)',
       periodo: '03/2025 – 08/2026',
-      refs: 'estágio',
+      refs: 'tag: estagiario',
       bullets: [
         'Desenvolvi o **Party SGT** para o time de Tax Ops, automatizando a coleta de dados e a geração de planilhas para reporte regulatório.',
-        'Migrei jobs para a plataforma **Nessus**, reescrevendo-os em **Python e SQL** e documentando os processos para o time da plataforma.',
+        'Migrei jobs para uma nova plataforma, reescrevendo-os em **Python e SQL** e documentando os processos para o time da plataforma.',
         'Criei jobs regulatórios para **CCS** e **Easy Interfaces**, com **testes unitários** para garantir a confiabilidade dos dados.',
         'Desenvolvi e apresentei ao time uma **ferramenta de autenticação automática** para sistemas internos.',
         'Migrei sistemas legados de **Java para Python** com **design patterns e arquitetura em camadas**.'
@@ -555,7 +553,7 @@ const CV = {
   ],
 
   skills: [
-    { cat: 'Linguagens',               itens: ['Java', 'Python', 'JavaScript', 'SQL', 'PL/SQL', 'TypeScript', 'C', 'R'] },
+    { cat: 'Linguagens',               itens: ['Python', 'R', 'C', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'PL/SQL'] },
     { cat: 'Frameworks-e-web',         itens: ['Spring Boot', 'React', 'PrimeReact', 'Node.js', 'HTML', 'CSS'] },
     { cat: 'Bancos-de-dados',          itens: ['Oracle Database', 'PostgreSQL', 'MySQL'] },
     { cat: 'Cloud-e-infra',            itens: ['AWS', 'Docker', 'Kubernetes'] },
@@ -570,7 +568,7 @@ const CV = {
   ],
 
   formacao: [
-    { curso: 'Bacharelado em Engenharia da Computação', local: 'Instituto Mauá de Tecnologia · São Caetano do Sul, SP', periodo: '2022 – 2026 · concluído', inicio: '2022-02-01', fim: '2026-12-01' },
+    { curso: 'Bacharelado em Engenharia da Computação', local: 'Instituto Mauá de Tecnologia · São Caetano do Sul, SP', periodo: '2022 – 2026' },
     { curso: 'Ensino Médio', local: 'Colégio Visconde de Porto Seguro · São Paulo, SP', periodo: 'concluído em 2022' }
   ],
 
@@ -901,21 +899,12 @@ function renderSkills() {
   </div>`;
 }
 
-function eduProgress(e) {
-  if (!e.inicio || !e.fim) return '';
-  const a = new Date(e.inicio).getTime(), b = new Date(e.fim).getTime();
-  const pct = clamp((Date.now() - a) / (b - a), 0, 1);
-  const n = Math.round(pct * 24);
-  return `<div class="progress" aria-label="Progresso do curso: ${Math.round(pct * 100)}%">[${bar(n, 24)}] ${pct >= 1 ? 'concluído' : Math.round(pct * 100) + '%'}</div>`;
-}
-
 function renderFormacao() {
   return `${cmd('cat formacao.txt')}
   ${CV.formacao.map(e => `
     <div class="edu">
       <h3>${esc(e.curso)}</h3>
       <div class="meta">${esc(e.local)} · ${esc(e.periodo)}</div>
-      ${eduProgress(e)}
     </div>`).join('')}
   ${cmd('ls ~/conquistas')}
   <ul class="ach">${CV.certificacoes.map(c => `
