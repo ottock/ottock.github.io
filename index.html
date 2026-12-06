@@ -486,14 +486,14 @@ const CV = {
 
   frases: [
     'software engineer @ J.P. Morgan Chase & Co.',
-    'python · pl/sql · java · spring boot · oracle',
-    'aws · docker · kubernetes · jenkins',
+    'python · pl/sql · java · oracle',
+    'docker · kubernetes · jenkins',
     'eng. da computação @ mauá',
     'tcc: carro autônomo com gêmeo digital',
     'ic: pesquisa em visão computacional'
   ],
 
-  perfil: 'Software Engineer no **J.P. Morgan Chase & Co.** e formado em Engenharia da Computação pelo **Instituto Mauá de Tecnologia**. Desenvolvo, sustento e opero sistemas regulatórios críticos do banco no Brasil, do levantamento de requisitos à produção, com foco em segurança de aplicações e confiabilidade. Trabalho com Java, Spring Boot, Python, Oracle, AWS, Docker e Kubernetes, e valorizo software confiável, bem testado e bem documentado.',
+  perfil: 'Software Engineer no **J.P. Morgan Chase & Co.** e formado em Engenharia da Computação pelo **Instituto Mauá de Tecnologia**. Desenvolvo, sustento e opero sistemas regulatórios críticos do banco no Brasil, do levantamento de requisitos à produção, com foco em segurança de aplicações e confiabilidade. Trabalho com Python, Java, Oracle, Docker e Kubernetes, e valorizo software confiável, bem testado e bem documentado.',
 
   experiencia: [
     {
@@ -502,13 +502,13 @@ const CV = {
       periodo: '09/2026 – atual',
       refs: 'HEAD -> main, tag: v1.0.0',
       bullets: [
-        'Desenvolvimento e manutenção de **aplicações corporativas** com **Java, Spring Boot, Python, Node.js, React e SQL**.',
+        'Desenvolvimento e manutenção de **aplicações corporativas** com **Python, Java, React e SQL**.',
         'Sustentação dos sistemas regulatórios **FEPWeb, Cadastro Positivo e CCS**, com foco em confiabilidade e conformidade.',
         '**Segurança de aplicações**: remediação de vulnerabilidades, atualização de dependências e resposta a incidentes como o **Log4Shell**.',
-        '**Suporte a produção** e deploy com **AWS, Docker, Kubernetes e Jenkins**.'
+        '**Suporte a produção** e deploy com **Docker, Kubernetes e Jenkins**.'
       ],
       sistemas: ['FEPWeb', 'Cadastro Positivo', 'CCS'],
-      stack: ['Java', 'Spring Boot', 'Python', 'Node.js', 'React', 'SQL', 'PL/SQL', 'Oracle', 'AWS', 'Docker', 'Kubernetes', 'Jenkins', 'Bitbucket']
+      stack: ['Python', 'Java', 'React', 'SQL', 'PL/SQL', 'Oracle', 'Docker', 'Kubernetes', 'Jenkins', 'Bitbucket']
     },
     {
       cargo: 'Software Developer Intern',
@@ -554,9 +554,9 @@ const CV = {
 
   skills: [
     { cat: 'Linguagens',               itens: ['Python', 'R', 'C', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'PL/SQL'] },
-    { cat: 'Frameworks-e-web',         itens: ['Spring Boot', 'React', 'PrimeReact', 'Node.js', 'HTML', 'CSS'] },
+    { cat: 'Frameworks-e-web',         itens: ['React', 'PrimeReact', 'Node.js', 'HTML', 'CSS'] },
     { cat: 'Bancos-de-dados',          itens: ['Oracle Database', 'PostgreSQL', 'MySQL'] },
-    { cat: 'Cloud-e-infra',            itens: ['AWS', 'Docker', 'Kubernetes'] },
+    { cat: 'Containers-e-infra',       itens: ['Docker', 'Kubernetes'] },
     { cat: 'CI-CD-e-versionamento',    itens: ['Jenkins', 'Bitbucket', 'Git', 'GitHub'] },
     { cat: 'Sistemas-operacionais',    itens: ['Linux', 'Windows'] },
     { cat: 'Competencias',             itens: ['Software corporativo', 'Full-stack', 'Segurança de aplicações', 'Remediação de vulnerabilidades', 'Suporte a produção', 'Gestão de dependências', 'Resposta a incidentes', 'Sistemas regulatórios'] },
@@ -573,10 +573,9 @@ const CV = {
   ],
 
   certificacoes: [
+    { nome: 'Programa Institucional de Iniciação Científica', detalhe: 'Centro Universitário do Instituto Mauá de Tecnologia · XVI Seminário Mauá de Iniciação Científica' },
     { nome: 'AWS Academy Graduate – Cloud Foundations', detalhe: 'Amazon Web Services · 2025 · 20h' },
-    { nome: 'DSD II – Deutsches Sprachdiplom', detalhe: 'Alemão · Nível B2' },
-    { nome: 'Cambridge English – Entry Level Certificate', detalhe: 'Inglês · Nível A1' },
-    { nome: 'Programa Institucional de Iniciação Científica', detalhe: 'Centro Universitário do Instituto Mauá de Tecnologia · XVI Seminário Mauá de Iniciação Científica' }
+    { nome: 'DSD II – Deutsches Sprachdiplom', detalhe: 'Alemão · Nível B2' }
   ],
 
   idiomas: [
@@ -1183,7 +1182,7 @@ function neofetch() {
     ['cargo', CV.cargo],
     ['kernel', 'Eng. da Computação @ Mauá'],
     ['shell', langs],
-    ['infra', 'docker · kubernetes · aws'],
+    ['infra', 'docker · kubernetes'],
     ['editores', editores],
     ['idiomas', CV.idiomas.map(l => l.lingua.slice(0, 2)).join(' · ')],
     ['tema', document.documentElement.dataset.theme]
